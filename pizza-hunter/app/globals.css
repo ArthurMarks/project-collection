@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c: #3e4bad;
+  --d-button: 300px;
+}
+
+.default-theme {
+  background-image: url('../public/images/pizza-bg.png');
+  @apply bg-cover text-[var(--c)] text-center rounded-3xl border-8 border-[var(--c)] font-bold font-sans;
+}
+
+.button-main {
+  @apply default-theme h-auto w-1/2 text-6xl p-4;
+}
+
+.button-info {
+  @apply default-theme h-auto text-6xl p-4;
+}
+
+.title {
+  @apply default-theme w-auto;
+}
+
+.option {
+  @apply flex flex-col justify-center items-center w-60 h-60 text-2xl text-white;
+}
+
+.win {
+  background-image: url('../public/images/victory/victory.gif');
+  animation: alterScale 1s ease-in-out;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  @apply bg-cover flex flex-col justify-between items-center h-[700px] w-[700px] p-10 z-10 absolute;
+}
+
+.show {
+  animation: alterScale 0.2s ease-in-out;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+  @apply default-theme h-1/2 w-1/2 absolute;
+}
+
+.loading {
+  animation: loading 1s ease-in-out;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+  @apply h-[500px] w-[500px];
+}
+
+@keyframes alterScale {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes loading {
+  from {
+    transform: rotate(0deg);
+    border-radius: 100%;
+  }
+  to {
+    transform: rotate(360deg);
+    border-radius: 0;
+  }
+}
