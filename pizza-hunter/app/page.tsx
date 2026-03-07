@@ -32,7 +32,11 @@ export default function Home() {
 
     // Se a música estiver ligada, toca a música
     if (audioRefs.current[music]) {
-      isMusicOn ? audioRefs.current[music]?.play() : audioRefs.current[music]?.pause()
+      if (isMusicOn) {
+        audioRefs.current[music]?.play()
+      } else {
+        audioRefs.current[music]?.pause()
+      }
     }
   }, [isMusicOn, music])
 

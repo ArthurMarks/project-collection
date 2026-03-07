@@ -5,20 +5,25 @@ export function useSettings() {
     const maps = ['random', 'classic', 'winter', 'autumn', 'spring', 'desert', 'lava', 'candy', 'halloween']
     const musics = ['defender', 'hornet', 'mantis']
 
+    // Verifica se a aplicação está renderizando no lado cliente
+    const isClient = typeof window != 'undefined'
+
     // Recupera o valor do sessionStorage se existir, caso contrário, usa o valor inicial
     const [skin, setSkin] = useState(() => {
+        if (!isClient) return skins[0]
         const savedSkin = sessionStorage.getItem("skin")
         // Retorna o primeiro valor que for verdadeiro (esquerda para a direita)
         return savedSkin || skins[0]
     })
 
     const [map, setMap] = useState(() => {
-        if (typeof window == "undefined") {}
+        if (!isClient) return maps[0]
         const savedMap = sessionStorage.getItem("map")
         return savedMap || maps[0]
     })
 
     const [music, setMusic] = useState(() => {
+        if (!isClient) return musics[0]
         const savedMusic = sessionStorage.getItem("music")
         return savedMusic || musics[0]
     })
