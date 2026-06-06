@@ -24,7 +24,7 @@ Este espaço é destinado para aprimorar ideias sobre o jogo.
 
 ### Jogabilidade
 
-- [ ] Aumentar a velocidade dos pássaros de acordo com o aumneto da pontuação
+- [ ] Aumentar a velocidade dos pássaros de acordo com o aumento da pontuação
 - [ ] Gerar pássaros de forma mais lógica
 - [ ] Ganhar moedas do jogo a cada derrota
 - [ ] Criar elementos exclusivos para dificuldades elevadas
